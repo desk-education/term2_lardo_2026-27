@@ -1,0 +1,1713 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <!-- =====================================================================
+         DOCUMENT METADATA & EXTERNAL DEPENDENCIES
+         Don Vicente Rama Memorial National High School (DVRMNHS)
+         Senior High School — 2nd Term LARDO Executive Dashboard
+         Prepared for: Schools Division Office (SDO) of Cebu City
+         ===================================================================== -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DVRMNHS SHS — 2nd Term LARDO Executive Dashboard | SDO Cebu City</title>
+
+    <!-- Google Fonts: Inter & Plus Jakarta Sans for clean executive typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS via CDN for responsive utility styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Chart.js via CDN for interactive data visualizations -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+    <!-- Font Awesome Icons via CDN for crisp institutional & dashboard iconography -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Tailwind Custom Configuration for DVRMNHS Emerald Green & Executive Gold Palette -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        dvrm: {
+                            50:  '#ecfdf5',
+                            100: '#d1fae5',
+                            200: '#a7f3d0',
+                            300: '#6ee7b7',
+                            400: '#34d399',
+                            500: '#10b981',
+                            600: '#059669',
+                            700: '#047857',
+                            800: '#065f46',
+                            900: '#064e3b',
+                            950: '#022c22',
+                        },
+                        gold: {
+                            300: '#fcd34d',
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- =====================================================================
+         CUSTOM CSS3: GLASSMORPHISM, ANIMATIONS, ELEVATION & PRINT MODE
+         ===================================================================== -->
+    <style>
+        /* Base typography and background */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f4f7f5;
+            color: #0f172a;
+            overflow-x: hidden;
+        }
+
+        /* Glassmorphism panel effect for hero & executive cards */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.65);
+        }
+
+        .glass-dark {
+            background: rgba(6, 78, 59, 0.72);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(251, 191, 36, 0.3);
+        }
+
+        /* Subtle hover elevation for KPI and Spotlight cards */
+        .card-hover {
+            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+        }
+
+        .card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 25px -5px rgba(6, 78, 59, 0.12), 0 8px 10px -6px rgba(6, 78, 59, 0.08);
+        }
+
+        /* Scroll-reveal animation states */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.65s ease-out, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Floating subtle animation for hero badges */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+
+        .animate-float {
+            animation: floatSlow 4.5s ease-in-out infinite;
+        }
+
+        /* Custom subtle scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #e2e8f0;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #047857;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #064e3b;
+        }
+
+        /* Modal backdrop transition */
+        .modal-backdrop {
+            background-color: rgba(2, 44, 34, 0.65);
+            backdrop-filter: blur(6px);
+        }
+
+        /* Presentation Mode adjustments */
+        body.presentation-mode {
+            background-color: #022c22;
+        }
+        body.presentation-mode .pres-hide {
+            display: none !important;
+        }
+
+        /* Print / PDF Export styles for SDO Meetings */
+        @media print {
+            nav, .no-print, #sectionModal {
+                display: none !important;
+            }
+            body {
+                background-color: #ffffff !important;
+                color: #000000 !important;
+            }
+            .reveal {
+                opacity: 1 !important;
+                transform: none !important;
+            }
+            .card-hover {
+                box-shadow: none !important;
+                border: 1px solid #cbd5e1 !important;
+            }
+            section {
+                page-break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-dvrm-700 selection:text-white">
+
+    <!-- =====================================================================
+         STICKY EXECUTIVE NAVIGATION BAR
+         ===================================================================== -->
+    <nav class="sticky top-0 z-40 bg-dvrm-950/95 backdrop-blur-md border-b border-gold-400/30 text-white shadow-lg no-print">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Brand Mini Title -->
+                <a href="#top" class="flex items-center gap-3 group">
+                    <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-dvrm-500 to-gold-500 flex items-center justify-center text-white font-bold shadow-md group-hover:scale-105 transition">
+                        <i class="fa-solid fa-graduation-cap text-base"></i>
+                    </div>
+                    <div class="leading-tight">
+                        <span class="block font-display font-bold text-sm tracking-wide text-white">DVRMNHS SHS</span>
+                        <span class="block text-[11px] text-gold-300 font-medium">2nd Term LARDO Report</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <div class="hidden lg:flex items-center space-x-1 text-xs font-medium">
+                    <a href="#overview" class="px-3 py-2 rounded-lg hover:bg-dvrm-800 hover:text-gold-300 transition">Executive Overview</a>
+                    <a href="#graphs" class="px-3 py-2 rounded-lg hover:bg-dvrm-800 hover:text-gold-300 transition">Interactive Graphs</a>
+                    <a href="#tracks" class="px-3 py-2 rounded-lg hover:bg-dvrm-800 hover:text-gold-300 transition">Track &amp; Strand Matrix</a>
+                    <a href="#directory" class="px-3 py-2 rounded-lg hover:bg-dvrm-800 hover:text-gold-300 transition">45-Section Directory</a>
+                    <a href="#causes" class="px-3 py-2 rounded-lg hover:bg-dvrm-800 hover:text-gold-300 transition">Root Causes</a>
+                    <a href="#recommendations" class="px-3 py-2 rounded-lg hover:bg-dvrm-800 hover:text-gold-300 transition">Data Quality &amp; Actions</a>
+                    <a href="#signatories" class="px-3 py-2 rounded-lg hover:bg-dvrm-800 hover:text-gold-300 transition">Signatories</a>
+                </div>
+
+                <!-- Action Buttons: Print / SDO Presentation Mode -->
+                <div class="flex items-center gap-2">
+                    <button onclick="window.print()" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-gold-500 hover:bg-gold-400 text-dvrm-950 font-semibold text-xs shadow-md transition cursor-pointer" title="Print or Save as PDF for SDO Presentation">
+                        <i class="fa-solid fa-print"></i>
+                        <span class="hidden sm:inline">Print / PDF</span>
+                    </button>
+                    <button id="mobileMenuBtn" class="lg:hidden p-2 rounded-lg text-dvrm-100 hover:bg-dvrm-800 transition" aria-label="Toggle Menu">
+                        <i class="fa-solid fa-bars text-lg"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobileMenu" class="hidden lg:hidden bg-dvrm-900 border-t border-dvrm-800 px-4 pt-2 pb-4 space-y-1 text-sm">
+            <a href="#overview" class="block px-3 py-2 rounded-lg hover:bg-dvrm-800 text-white">Executive Overview</a>
+            <a href="#graphs" class="block px-3 py-2 rounded-lg hover:bg-dvrm-800 text-white">Interactive Graphs</a>
+            <a href="#tracks" class="block px-3 py-2 rounded-lg hover:bg-dvrm-800 text-white">Track &amp; Strand Matrix</a>
+            <a href="#directory" class="block px-3 py-2 rounded-lg hover:bg-dvrm-800 text-white">Complete 45-Section Directory</a>
+            <a href="#causes" class="block px-3 py-2 rounded-lg hover:bg-dvrm-800 text-white">Root Causes &amp; Interventions</a>
+            <a href="#recommendations" class="block px-3 py-2 rounded-lg hover:bg-dvrm-800 text-white">Data Quality &amp; Recommendations</a>
+            <a href="#signatories" class="block px-3 py-2 rounded-lg hover:bg-dvrm-800 text-white">Official Signatories</a>
+        </div>
+    </nav>
+
+    <!-- =====================================================================
+         HERO BANNER WITH INSTITUTIONAL HEADER, 2 LOGOS & CAMPUS PANORAMA
+         ===================================================================== -->
+    <header id="top" class="relative overflow-hidden bg-dvrm-950 text-white">
+        <!-- Campus Panorama Background Image with Emerald & Gold Gradient Overlay -->
+        <div class="absolute inset-0 z-0">
+            <img
+                src="https://commons.wikimedia.org/wiki/Special:FilePath/Don_Vicente_Rama_Memorial_National_High_School_in_2025.jpg"
+                alt="Don Vicente Rama Memorial National High School Campus Panorama"
+                class="w-full h-full object-cover object-center opacity-35 scale-105"
+                onerror="this.style.display='none'"
+            >
+            <div class="absolute inset-0 bg-gradient-to-br from-dvrm-950/92 via-dvrm-900/85 to-dvrm-800/80"></div>
+            <!-- Subtle Animated Particle Canvas -->
+            <canvas id="heroParticles" class="absolute inset-0 w-full h-full opacity-40 pointer-events-none"></canvas>
+        </div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-14 md:pt-14 md:pb-20">
+            <!-- Official Institutional Masthead with 2 Logos -->
+            <div class="glass-dark rounded-2xl p-5 sm:p-7 shadow-2xl mb-10">
+                <div class="flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
+
+                    <!-- =====================================================
+                         LEFT OFFICIAL LOGO (DepEd Seal)
+                         NOTE: Replace the 'src' URL below with your custom
+                         school/division logo URL if desired.
+                         ===================================================== -->
+                    <div class="flex-shrink-0">
+                        <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-white/95 p-2 shadow-xl ring-4 ring-gold-400/50 flex items-center justify-center">
+                            <img
+                                src="https://commons.wikimedia.org/wiki/Special:FilePath/Department_of_Education.svg"
+                                alt="Department of Education Official Seal"
+                                class="w-full h-full object-contain"
+                                onerror="this.onerror=null; this.src='https://placehold.co/120x120/064e3b/fbbf24?text=DepEd';"
+                            >
+                        </div>
+                    </div>
+
+                    <!-- Center Institutional Titles -->
+                    <div class="flex-1 text-center">
+                        <p class="text-xs sm:text-sm uppercase tracking-[0.2em] text-gold-300 font-semibold">
+                            Republic of the Philippines &bull; Department of Education
+                        </p>
+                        <p class="text-xs sm:text-sm text-dvrm-100 font-medium mt-0.5">
+                            Region VII — Central Visayas &bull; Schools Division of Cebu City
+                        </p>
+                        <h1 class="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight mt-2 drop-shadow">
+                            Don Vicente Rama Memorial National High School
+                        </h1>
+                        <p class="text-xs sm:text-sm text-dvrm-200 mt-1.5 flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-location-dot text-gold-400"></i>
+                            <span>Macopa Street, Basak Pardo, Cebu City</span>
+                        </p>
+                    </div>
+
+                    <!-- =====================================================
+                         RIGHT OFFICIAL LOGO (DepEd / School Emblem)
+                         NOTE: Replace the 'src' URL below with the official
+                         DVRMNHS School Seal URL if hosted online.
+                         ===================================================== -->
+                    <div class="flex-shrink-0">
+                        <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-white/95 p-2 shadow-xl ring-4 ring-gold-400/50 flex items-center justify-center">
+                            <img
+                                src="https://commons.wikimedia.org/wiki/Special:FilePath/Department_of_Education_(DepEd).svg"
+                                alt="DepEd / DVRMNHS Institutional Emblem"
+                                class="w-full h-full object-contain"
+                                onerror="this.onerror=null; this.src='https://placehold.co/120x120/064e3b/fbbf24?text=DVRMNHS';"
+                            >
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Report Title & SDO Executive Banner -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-8 space-y-4">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gold-500/20 border border-gold-400/50 text-gold-300 text-xs font-semibold tracking-wide uppercase">
+                        <span class="w-2 h-2 rounded-full bg-gold-400 animate-pulse"></span>
+                        Senior High School &bull; SMEA &amp; LARDO Monitoring Report
+                    </div>
+                    <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-tight text-white">
+                        2nd Term <span class="text-gold-400">LARDO</span> Executive Analysis &amp; Interactive Dashboard
+                    </h2>
+                    <p class="text-sm sm:text-base text-dvrm-100 max-w-3xl leading-relaxed">
+                        Comprehensive monitoring of <strong>Learners At Risk of Dropping Out (5+ Absences)</strong> across all
+                        <strong>45 Senior High School sections</strong> (Grade 11 &amp; Grade 12), detailing enrollment, sex-disaggregated risk rates,
+                        track/strand disparities, root causes, and school-level interventions for the Schools Division Office of Cebu City.
+                    </p>
+                    <div class="flex flex-wrap gap-3 pt-2">
+                        <a href="#graphs" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-gold-500 hover:bg-gold-400 text-dvrm-950 font-bold text-sm shadow-lg transition">
+                            <i class="fa-solid fa-chart-column"></i> Explore Interactive Graphs
+                        </a>
+                        <a href="#directory" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/25 text-white font-semibold text-sm backdrop-blur-sm transition">
+                            <i class="fa-solid fa-table-list"></i> View All 45 Sections
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Hero Right Status Card -->
+                <div class="lg:col-span-4">
+                    <div class="glass-dark rounded-2xl p-6 shadow-2xl animate-float">
+                        <div class="flex items-center justify-between border-b border-white/15 pb-3 mb-4">
+                            <span class="text-xs font-semibold uppercase tracking-wider text-gold-300">Overall Risk Classification</span>
+                            <span class="px-2.5 py-1 rounded-full bg-amber-500/25 border border-amber-400 text-amber-300 text-xs font-bold">
+                                MODERATE RISK
+                            </span>
+                        </div>
+                        <div class="flex items-baseline gap-3">
+                            <span class="font-display text-5xl font-extrabold text-white">5.22%</span>
+                            <span class="text-sm text-dvrm-200">Overall LARDO Rate</span>
+                        </div>
+                        <p class="text-xs text-dvrm-200 mt-2 leading-relaxed">
+                            <strong>46 out of 881</strong> reported learners across <strong>19 of 45 sections</strong> (42.22% reporting completion; 26 sections pending submission).
+                        </p>
+                        <!-- Mini Completion Progress Bar -->
+                        <div class="mt-4">
+                            <div class="flex justify-between text-xs text-dvrm-200 mb-1">
+                                <span>Reporting Completion</span>
+                                <span class="font-bold text-gold-300">19 / 45 (42.22%)</span>
+                            </div>
+                            <div class="w-full h-2.5 bg-dvrm-950/80 rounded-full overflow-hidden">
+                                <div class="h-full bg-gradient-to-r from-dvrm-400 to-gold-400 rounded-full" style="width: 42.22%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- =====================================================================
+         MAIN CONTENT CONTAINER
+         ===================================================================== -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-16">
+
+        <!-- =================================================================
+             SECTION 1: EXECUTIVE OVERVIEW & ANIMATED KPI CARDS
+             ================================================================= -->
+        <section id="overview" class="reveal space-y-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-200 pb-4">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-dvrm-700">Section 01 &bull; Executive Summary</span>
+                    <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Key Performance Indicators &amp; Grade-Level Summary</h2>
+                </div>
+                <span class="text-xs text-slate-500 font-medium bg-white px-3 py-1.5 rounded-full border border-slate-200 shadow-sm">
+                    <i class="fa-regular fa-calendar-check text-dvrm-600 mr-1"></i> Source: DVRMNHS_SHS_Term2_LARDO_v6
+                </span>
+            </div>
+
+            <!-- 6 Animated Executive KPI Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                <!-- KPI 1: Total Enrollment -->
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200/80 card-hover">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold uppercase tracking-wider text-slate-500">SHS Reported Enrollment</span>
+                        <div class="w-10 h-10 rounded-xl bg-dvrm-50 text-dvrm-700 flex items-center justify-center">
+                            <i class="fa-solid fa-users text-lg"></i>
+                        </div>
+                    </div>
+                    <div class="mt-3 flex items-baseline gap-2">
+                        <span class="font-display text-4xl font-extrabold text-slate-900 counter" data-target="881">0</span>
+                        <span class="text-xs font-medium text-slate-500">learners</span>
+                    </div>
+                    <div class="mt-3 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-600">
+                        <span><i class="fa-solid fa-mars text-blue-600 mr-1"></i> Male: <strong>438</strong> (49.7%)</span>
+                        <span><i class="fa-solid fa-venus text-pink-500 mr-1"></i> Female: <strong>443</strong> (50.3%)</span>
+                    </div>
+                </div>
+
+                <!-- KPI 2: Total LARDO -->
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200/80 card-hover">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Total LARDO (5+ Absences)</span>
+                        <div class="w-10 h-10 rounded-xl bg-red-50 text-red-600 flex items-center justify-center">
+                            <i class="fa-solid fa-triangle-exclamation text-lg"></i>
+                        </div>
+                    </div>
+                    <div class="mt-3 flex items-baseline gap-2">
+                        <span class="font-display text-4xl font-extrabold text-red-600 counter" data-target="46">0</span>
+                        <span class="text-xs font-semibold text-amber-700 bg-amber-100 px-2 py-0.5 rounded-full">5.22% Overall Rate</span>
+                    </div>
+                    <div class="mt-3 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-600">
+                        <span>Male: <strong>31</strong> (67.39% share)</span>
+                        <span>Female: <strong>15</strong> (32.61% share)</span>
+                    </div>
+                </div>
+
+                <!-- KPI 3: Sex Disparity Rates -->
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200/80 card-hover">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Sex-Disaggregated Risk</span>
+                        <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center">
+                            <i class="fa-solid fa-venus-mars text-lg"></i>
+                        </div>
+                    </div>
+                    <div class="mt-3 flex items-baseline gap-3">
+                        <span class="font-display text-3xl font-extrabold text-blue-700">7.08%</span>
+                        <span class="text-xs text-slate-400">vs.</span>
+                        <span class="font-display text-3xl font-extrabold text-pink-600">3.39%</span>
+                    </div>
+                    <div class="mt-3 pt-3 border-t border-slate-100 text-xs text-slate-600">
+                        Male LARDO rate is <strong>more than 2&times; higher</strong> than the female LARDO rate across SHS.
+                    </div>
+                </div>
+
+                <!-- KPI 4: Reporting Completion -->
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200/80 card-hover">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Sections Reported</span>
+                        <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center">
+                            <i class="fa-solid fa-file-circle-check text-lg"></i>
+                        </div>
+                    </div>
+                    <div class="mt-3 flex items-baseline gap-2">
+                        <span class="font-display text-4xl font-extrabold text-slate-900 counter" data-target="19">0</span>
+                        <span class="text-lg font-bold text-slate-400">/ 45</span>
+                        <span class="text-xs font-semibold text-dvrm-700 bg-dvrm-100 px-2 py-0.5 rounded-full">42.22%</span>
+                    </div>
+                    <div class="mt-3 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-600">
+                        <span>Grade 11: <strong>7 / 24</strong></span>
+                        <span>Grade 12: <strong>12 / 21</strong></span>
+                        <span class="text-amber-700 font-semibold">26 Pending</span>
+                    </div>
+                </div>
+
+                <!-- KPI 5: Risk Status Distribution -->
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200/80 card-hover">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Section Risk Profile</span>
+                        <div class="w-10 h-10 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center">
+                            <i class="fa-solid fa-shield-halved text-lg"></i>
+                        </div>
+                    </div>
+                    <div class="mt-3 grid grid-cols-4 gap-1.5 text-center">
+                        <div class="bg-red-50 rounded-lg py-1.5">
+                            <span class="block text-lg font-extrabold text-red-700">3</span>
+                            <span class="text-[10px] font-semibold text-red-600 uppercase">High</span>
+                        </div>
+                        <div class="bg-amber-50 rounded-lg py-1.5">
+                            <span class="block text-lg font-extrabold text-amber-700">9</span>
+                            <span class="text-[10px] font-semibold text-amber-600 uppercase">Mod</span>
+                        </div>
+                        <div class="bg-emerald-50 rounded-lg py-1.5">
+                            <span class="block text-lg font-extrabold text-emerald-700">7</span>
+                            <span class="text-[10px] font-semibold text-emerald-600 uppercase">Low</span>
+                        </div>
+                        <div class="bg-slate-100 rounded-lg py-1.5">
+                            <span class="block text-lg font-extrabold text-slate-700">26</span>
+                            <span class="text-[10px] font-semibold text-slate-500 uppercase">Pend</span>
+                        </div>
+                    </div>
+                    <div class="mt-2.5 text-xs text-slate-500 text-center">Across all 45 Senior High School sections</div>
+                </div>
+
+                <!-- KPI 6: Tech-Pro & TVL Concentration -->
+                <div class="bg-gradient-to-br from-dvrm-800 to-dvrm-950 text-white rounded-2xl p-6 shadow-md card-hover">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold uppercase tracking-wider text-gold-300">Track Concentration</span>
+                        <div class="w-10 h-10 rounded-xl bg-white/10 text-gold-300 flex items-center justify-center">
+                            <i class="fa-solid fa-wrench text-lg"></i>
+                        </div>
+                    </div>
+                    <div class="mt-3 flex items-baseline gap-2">
+                        <span class="font-display text-4xl font-extrabold text-white">87.0%</span>
+                        <span class="text-xs text-dvrm-200">(40 of 46 cases)</span>
+                    </div>
+                    <div class="mt-3 pt-3 border-t border-white/15 text-xs text-dvrm-100">
+                        Concentrated in <strong>Tech-Pro (10.00%)</strong>, <strong>TVL-HE (9.88%)</strong>, and <strong>TVL-IA (6.58%)</strong>.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Grade-Level Summary Table & Descriptive Statistics -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Grade-Level Summary Table -->
+                <div class="lg:col-span-8 bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                    <div class="px-6 py-4 bg-dvrm-900 text-white flex items-center justify-between">
+                        <h3 class="font-display font-bold text-base"><i class="fa-solid fa-layer-group text-gold-400 mr-2"></i>Grade-Level Summary</h3>
+                        <span class="text-xs text-dvrm-200">Reported Sections Only</span>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-xs sm:text-sm text-left">
+                            <thead class="bg-slate-50 text-slate-600 uppercase text-[11px] font-bold border-b border-slate-200">
+                                <tr>
+                                    <th class="px-4 py-3">Grade Level</th>
+                                    <th class="px-3 py-3 text-center">Submitted</th>
+                                    <th class="px-3 py-3 text-center">Enr (M / F / Tot)</th>
+                                    <th class="px-3 py-3 text-center">LARDO (M / F / Tot)</th>
+                                    <th class="px-3 py-3 text-center">LARDO Rate</th>
+                                    <th class="px-3 py-3 text-center">M / F Rate</th>
+                                    <th class="px-3 py-3 text-center">Male Share</th>
+                                    <th class="px-3 py-3 text-center">Status</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100">
+                                <tr class="hover:bg-dvrm-50/50 transition">
+                                    <td class="px-4 py-3.5 font-bold text-slate-900">Grade 11</td>
+                                    <td class="px-3 py-3.5 text-center">7 / 24</td>
+                                    <td class="px-3 py-3.5 text-center">178 / 173 / <strong>351</strong></td>
+                                    <td class="px-3 py-3.5 text-center">17 / 5 / <strong class="text-red-600">22</strong></td>
+                                    <td class="px-3 py-3.5 text-center font-bold text-amber-700">6.27%</td>
+                                    <td class="px-3 py-3.5 text-center text-xs">9.55% / 2.89%</td>
+                                    <td class="px-3 py-3.5 text-center font-semibold">77.27%</td>
+                                    <td class="px-3 py-3.5 text-center"><span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">Moderate</span></td>
+                                </tr>
+                                <tr class="hover:bg-dvrm-50/50 transition">
+                                    <td class="px-4 py-3.5 font-bold text-slate-900">Grade 12</td>
+                                    <td class="px-3 py-3.5 text-center">12 / 21</td>
+                                    <td class="px-3 py-3.5 text-center">260 / 270 / <strong>530</strong></td>
+                                    <td class="px-3 py-3.5 text-center">14 / 10 / <strong class="text-red-600">24</strong></td>
+                                    <td class="px-3 py-3.5 text-center font-bold text-amber-700">4.53%</td>
+                                    <td class="px-3 py-3.5 text-center text-xs">5.38% / 3.70%</td>
+                                    <td class="px-3 py-3.5 text-center font-semibold">58.33%</td>
+                                    <td class="px-3 py-3.5 text-center"><span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">Moderate</span></td>
+                                </tr>
+                                <tr class="bg-dvrm-50/90 font-bold text-slate-900 border-t-2 border-dvrm-700">
+                                    <td class="px-4 py-3.5">SHS Grand Total</td>
+                                    <td class="px-3 py-3.5 text-center">19 / 45</td>
+                                    <td class="px-3 py-3.5 text-center">438 / 443 / 881</td>
+                                    <td class="px-3 py-3.5 text-center">31 / 15 / <span class="text-red-700">46</span></td>
+                                    <td class="px-3 py-3.5 text-center text-dvrm-900">5.22%</td>
+                                    <td class="px-3 py-3.5 text-center text-xs">7.08% / 3.39%</td>
+                                    <td class="px-3 py-3.5 text-center">67.39%</td>
+                                    <td class="px-3 py-3.5 text-center"><span class="px-2 py-0.5 rounded-full bg-amber-200 text-amber-900 text-xs font-bold">Moderate</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Descriptive Statistics Card -->
+                <div class="lg:col-span-4 bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden flex flex-col">
+                    <div class="px-6 py-4 bg-slate-900 text-white">
+                        <h3 class="font-display font-bold text-base"><i class="fa-solid fa-calculator text-gold-400 mr-2"></i>Descriptive Statistics</h3>
+                        <p class="text-[11px] text-slate-300 mt-0.5">Across 19 Reported Sections</p>
+                    </div>
+                    <div class="p-5 space-y-4 flex-1 flex flex-col justify-between text-xs">
+                        <!-- Stat 1 -->
+                        <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
+                            <div class="font-bold text-slate-800 mb-1.5">Section Enrollment</div>
+                            <div class="grid grid-cols-5 gap-1 text-center">
+                                <div><span class="block text-slate-400 text-[10px]">Mean</span><strong class="text-dvrm-800">46.37</strong></div>
+                                <div><span class="block text-slate-400 text-[10px]">Median</span><strong>48.0</strong></div>
+                                <div><span class="block text-slate-400 text-[10px]">Min</span><strong>30</strong></div>
+                                <div><span class="block text-slate-400 text-[10px]">Max</span><strong>55</strong></div>
+                                <div><span class="block text-slate-400 text-[10px]">Std Dev</span><strong>6.99</strong></div>
+                            </div>
+                        </div>
+                        <!-- Stat 2 -->
+                        <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
+                            <div class="font-bold text-slate-800 mb-1.5">LARDO Count per Section</div>
+                            <div class="grid grid-cols-5 gap-1 text-center">
+                                <div><span class="block text-slate-400 text-[10px]">Mean</span><strong class="text-red-700">2.42</strong></div>
+                                <div><span class="block text-slate-400 text-[10px]">Median</span><strong>2.0</strong></div>
+                                <div><span class="block text-slate-400 text-[10px]">Min</span><strong>0</strong></div>
+                                <div><span class="block text-slate-400 text-[10px]">Max</span><strong>8</strong></div>
+                                <div><span class="block text-slate-400 text-[10px]">Std Dev</span><strong>2.39</strong></div>
+                            </div>
+                        </div>
+                        <!-- Stat 3 -->
+                        <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
+                            <div class="font-bold text-slate-800 mb-1.5">LARDO Rate per Section</div>
+                            <div class="grid grid-cols-5 gap-1 text-center">
+                                <div><span class="block text-slate-400 text-[10px]">Mean</span><strong class="text-amber-700">5.42%</strong></div>
+                                <div><span class="block text-slate-400 text-[10px]">Median</span><strong>4.08%</strong></div>
+                                <div><span class="block text-slate-400 text-[10px]">Min</span><strong>0.00%</strong></div>
+                                <div><span class="block text-slate-400 text-[10px]">Max</span><strong>15.91%</strong></div>
+                                <div><span class="block text-slate-400 text-[10px]">Std Dev</span><strong>5.10%</strong></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             SECTION 2: INTERACTIVE CHARTS & VISUALIZATIONS (CHART.JS)
+             ================================================================= -->
+        <section id="graphs" class="reveal space-y-6">
+            <div class="border-b border-slate-200 pb-4">
+                <span class="text-xs font-bold uppercase tracking-widest text-dvrm-700">Section 02 &bull; Interactive Analytics</span>
+                <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Interactive LARDO Graphs &amp; Visualizations</h2>
+                <p class="text-sm text-slate-600 mt-1">Hover over data points for detailed breakdowns, or use the interactive toggle buttons to switch metrics.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- Chart 1: Track / Strand Horizontal Bar Chart -->
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 flex flex-col">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+                        <div>
+                            <h3 class="font-display font-bold text-slate-900 text-base">2nd Term LARDO by Track / Strand</h3>
+                            <p class="text-xs text-slate-500">Dashed line indicates 5.22% SHS Overall Rate</p>
+                        </div>
+                        <div class="inline-flex rounded-lg bg-slate-100 p-1 text-xs font-semibold">
+                            <button id="btnTrackRate" onclick="updateTrackChart('rate')" class="px-3 py-1.5 rounded-md bg-dvrm-700 text-white shadow-sm transition cursor-pointer">LARDO Rate (%)</button>
+                            <button id="btnTrackCount" onclick="updateTrackChart('count')" class="px-3 py-1.5 rounded-md text-slate-600 hover:text-slate-900 transition cursor-pointer">Total Count</button>
+                        </div>
+                    </div>
+                    <div class="relative h-72 w-full">
+                        <canvas id="trackChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Chart 2: Male vs Female by Grade Level -->
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 flex flex-col">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+                        <div>
+                            <h3 class="font-display font-bold text-slate-900 text-base">Male vs. Female LARDO by Grade Level</h3>
+                            <p class="text-xs text-slate-500">Comparing Grade 11 and Grade 12 sex-disaggregated data</p>
+                        </div>
+                        <div class="inline-flex rounded-lg bg-slate-100 p-1 text-xs font-semibold">
+                            <button id="btnGenderCount" onclick="updateGenderChart('count')" class="px-3 py-1.5 rounded-md bg-dvrm-700 text-white shadow-sm transition cursor-pointer">LARDO Count</button>
+                            <button id="btnGenderRate" onclick="updateGenderChart('rate')" class="px-3 py-1.5 rounded-md text-slate-600 hover:text-slate-900 transition cursor-pointer">LARDO Rate (%)</button>
+                        </div>
+                    </div>
+                    <div class="relative h-72 w-full">
+                        <canvas id="genderChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Chart 3: Primary Reasons for Absences (Doughnut) -->
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 flex flex-col">
+                    <div class="mb-4">
+                        <h3 class="font-display font-bold text-slate-900 text-base">Primary Reasons for Absences</h3>
+                        <p class="text-xs text-slate-500">Distribution of 46 LARDO learners by reported root cause</p>
+                    </div>
+                    <div class="relative h-72 w-full">
+                        <canvas id="reasonsChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Chart 4: Interventions & 45-Section Risk Status -->
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 flex flex-col">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+                        <div>
+                            <h3 class="font-display font-bold text-slate-900 text-base" id="chart4Title">Interventions Logged (by Learners)</h3>
+                            <p class="text-xs text-slate-500" id="chart4Sub">School-level actions across reported LARDO cases</p>
+                        </div>
+                        <div class="inline-flex rounded-lg bg-slate-100 p-1 text-xs font-semibold">
+                            <button id="btnChart4Int" onclick="updateChart4('interventions')" class="px-3 py-1.5 rounded-md bg-dvrm-700 text-white shadow-sm transition cursor-pointer">Interventions</button>
+                            <button id="btnChart4Risk" onclick="updateChart4('risk')" class="px-3 py-1.5 rounded-md text-slate-600 hover:text-slate-900 transition cursor-pointer">45-Sec Risk</button>
+                        </div>
+                    </div>
+                    <div class="relative h-72 w-full">
+                        <canvas id="interventionsRiskChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             SECTION 3: HIGH-RISK SPOTLIGHT & TRACK / STRAND MATRIX
+             ================================================================= -->
+        <section id="tracks" class="reveal space-y-8">
+            <div class="border-b border-slate-200 pb-4">
+                <span class="text-xs font-bold uppercase tracking-widest text-dvrm-700">Section 03 &bull; Priority Risk &amp; Strand Matrix</span>
+                <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">High-Risk Sections &amp; Track / Strand Breakdown</h2>
+            </div>
+
+            <!-- 3 High-Risk Spotlight Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- High Risk 1: HE 2 -->
+                <div class="bg-white rounded-2xl border-t-4 border-red-600 shadow-md p-6 card-hover relative overflow-hidden">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="px-2.5 py-1 rounded-full bg-red-100 text-red-700 text-xs font-extrabold uppercase tracking-wide">High Risk #1</span>
+                        <span class="font-display text-2xl font-extrabold text-red-600">15.91%</span>
+                    </div>
+                    <h3 class="font-display text-xl font-extrabold text-slate-900">HE 2</h3>
+                    <p class="text-xs font-semibold text-dvrm-700">Grade 12 &bull; TVL - HE</p>
+                    <div class="mt-4 space-y-2 text-xs text-slate-600 border-t border-slate-100 pt-3">
+                        <p><i class="fa-solid fa-chalkboard-user text-slate-400 w-5"></i> Adviser: <strong>NEREME T. OLIVA</strong></p>
+                        <p><i class="fa-solid fa-users text-slate-400 w-5"></i> Enrollment: <strong>44</strong> (19M, 25F)</p>
+                        <p><i class="fa-solid fa-user-xmark text-red-500 w-5"></i> LARDO: <strong class="text-red-600">7</strong> (3M, 4F)</p>
+                        <p><i class="fa-solid fa-notes-medical text-amber-600 w-5"></i> Reason: <strong>Health / Illness</strong></p>
+                        <p><i class="fa-solid fa-handshake text-dvrm-600 w-5"></i> Action: <strong>Parent-Teacher Conference (PTC)</strong></p>
+                    </div>
+                </div>
+
+                <!-- High Risk 2: TECH-PRO 3 -->
+                <div class="bg-white rounded-2xl border-t-4 border-red-600 shadow-md p-6 card-hover relative overflow-hidden">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="px-2.5 py-1 rounded-full bg-red-100 text-red-700 text-xs font-extrabold uppercase tracking-wide">High Risk #2</span>
+                        <span class="font-display text-2xl font-extrabold text-red-600">15.09%</span>
+                    </div>
+                    <h3 class="font-display text-xl font-extrabold text-slate-900">TECH-PRO 3</h3>
+                    <p class="text-xs font-semibold text-dvrm-700">Grade 11 &bull; Tech-Pro</p>
+                    <div class="mt-4 space-y-2 text-xs text-slate-600 border-t border-slate-100 pt-3">
+                        <p><i class="fa-solid fa-chalkboard-user text-slate-400 w-5"></i> Adviser: <strong>JUSCEL C. ABAD</strong></p>
+                        <p><i class="fa-solid fa-users text-slate-400 w-5"></i> Enrollment: <strong>53</strong> (37M, 16F)</p>
+                        <p><i class="fa-solid fa-user-xmark text-red-500 w-5"></i> LARDO: <strong class="text-red-600">8</strong> (8M, 0F)</p>
+                        <p><i class="fa-solid fa-bolt text-amber-600 w-5"></i> Reason: <strong>Lack of Interest / Motivation</strong></p>
+                        <p><i class="fa-solid fa-handshake text-dvrm-600 w-5"></i> Action: <strong>Parent-Teacher Conference (PTC)</strong></p>
+                    </div>
+                </div>
+
+                <!-- High Risk 3: HEI 1 -->
+                <div class="bg-white rounded-2xl border-t-4 border-red-600 shadow-md p-6 card-hover relative overflow-hidden">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="px-2.5 py-1 rounded-full bg-red-100 text-red-700 text-xs font-extrabold uppercase tracking-wide">High Risk #3</span>
+                        <span class="font-display text-2xl font-extrabold text-red-600">12.82%</span>
+                    </div>
+                    <h3 class="font-display text-xl font-extrabold text-slate-900">HEI 1</h3>
+                    <p class="text-xs font-semibold text-dvrm-700">Grade 12 &bull; TVL - HE</p>
+                    <div class="mt-4 space-y-2 text-xs text-slate-600 border-t border-slate-100 pt-3">
+                        <p><i class="fa-solid fa-chalkboard-user text-slate-400 w-5"></i> Adviser: <strong>NOLIE B. ENTERO</strong></p>
+                        <p><i class="fa-solid fa-users text-slate-400 w-5"></i> Enrollment: <strong>39</strong> (27M, 12F)</p>
+                        <p><i class="fa-solid fa-user-xmark text-red-500 w-5"></i> LARDO: <strong class="text-red-600">5</strong> (4M, 1F)</p>
+                        <p><i class="fa-solid fa-notes-medical text-amber-600 w-5"></i> Reason: <strong>Health / Illness</strong></p>
+                        <p><i class="fa-solid fa-comments text-dvrm-600 w-5"></i> Action: <strong>Student-Teacher Conference</strong></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Complete Track / Strand Matrix Table -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                <div class="px-6 py-4 bg-dvrm-900 text-white flex flex-wrap items-center justify-between gap-2">
+                    <h3 class="font-display font-bold text-base"><i class="fa-solid fa-sitemap text-gold-400 mr-2"></i>Track / Strand Breakdown (Reported &amp; Pending)</h3>
+                    <span class="text-xs text-dvrm-200">All 9 SHS Tracks &amp; Strands</span>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-xs sm:text-sm text-left">
+                        <thead class="bg-slate-50 text-slate-600 uppercase text-[11px] font-bold border-b border-slate-200">
+                            <tr>
+                                <th class="px-4 py-3">Track / Strand</th>
+                                <th class="px-3 py-3 text-center">Grade</th>
+                                <th class="px-3 py-3 text-center">Reported</th>
+                                <th class="px-3 py-3 text-center">Pending</th>
+                                <th class="px-3 py-3 text-center">Total Enr.</th>
+                                <th class="px-3 py-3 text-center">LARDO (M / F / Tot)</th>
+                                <th class="px-3 py-3 text-center">LARDO Rate</th>
+                                <th class="px-3 py-3 text-center">Risk (High / Mod / Low)</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100">
+                            <tr class="hover:bg-slate-50">
+                                <td class="px-4 py-3 font-bold text-slate-900">Tech-Pro</td>
+                                <td class="px-3 py-3 text-center">G11</td>
+                                <td class="px-3 py-3 text-center font-semibold">4</td>
+                                <td class="px-3 py-3 text-center text-amber-600 font-semibold">7</td>
+                                <td class="px-3 py-3 text-center">190</td>
+                                <td class="px-3 py-3 text-center">16M / 3F / <strong class="text-red-600">19</strong></td>
+                                <td class="px-3 py-3 text-center font-extrabold text-red-600">10.00%</td>
+                                <td class="px-3 py-3 text-center">1 / 3 / 0</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50">
+                                <td class="px-4 py-3 font-bold text-slate-900">TVL - HE</td>
+                                <td class="px-3 py-3 text-center">G12</td>
+                                <td class="px-3 py-3 text-center font-semibold text-emerald-700">4</td>
+                                <td class="px-3 py-3 text-center text-slate-400">0</td>
+                                <td class="px-3 py-3 text-center">162</td>
+                                <td class="px-3 py-3 text-center">9M / 7F / <strong class="text-red-600">16</strong></td>
+                                <td class="px-3 py-3 text-center font-extrabold text-red-600">9.88%</td>
+                                <td class="px-3 py-3 text-center">2 / 2 / 0</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50">
+                                <td class="px-4 py-3 font-bold text-slate-900">TVL - IA</td>
+                                <td class="px-3 py-3 text-center">G12</td>
+                                <td class="px-3 py-3 text-center font-semibold">2</td>
+                                <td class="px-3 py-3 text-center text-amber-600 font-semibold">2</td>
+                                <td class="px-3 py-3 text-center">76</td>
+                                <td class="px-3 py-3 text-center">4M / 1F / <strong class="text-amber-700">5</strong></td>
+                                <td class="px-3 py-3 text-center font-bold text-amber-700">6.58%</td>
+                                <td class="px-3 py-3 text-center">0 / 2 / 0</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50">
+                                <td class="px-4 py-3 font-bold text-slate-900">STEM</td>
+                                <td class="px-3 py-3 text-center">G12</td>
+                                <td class="px-3 py-3 text-center font-semibold">2</td>
+                                <td class="px-3 py-3 text-center text-amber-600 font-semibold">1</td>
+                                <td class="px-3 py-3 text-center">101</td>
+                                <td class="px-3 py-3 text-center">1M / 1F / <strong>2</strong></td>
+                                <td class="px-3 py-3 text-center font-bold text-emerald-700">1.98%</td>
+                                <td class="px-3 py-3 text-center">0 / 1 / 1</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50">
+                                <td class="px-4 py-3 font-bold text-slate-900">Academic</td>
+                                <td class="px-3 py-3 text-center">G11</td>
+                                <td class="px-3 py-3 text-center font-semibold">3</td>
+                                <td class="px-3 py-3 text-center text-amber-600 font-semibold">10</td>
+                                <td class="px-3 py-3 text-center">161</td>
+                                <td class="px-3 py-3 text-center">1M / 2F / <strong>3</strong></td>
+                                <td class="px-3 py-3 text-center font-bold text-emerald-700">1.86%</td>
+                                <td class="px-3 py-3 text-center">0 / 1 / 2</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50">
+                                <td class="px-4 py-3 font-bold text-slate-900">HUMSS</td>
+                                <td class="px-3 py-3 text-center">G12</td>
+                                <td class="px-3 py-3 text-center font-semibold">3</td>
+                                <td class="px-3 py-3 text-center text-amber-600 font-semibold">2</td>
+                                <td class="px-3 py-3 text-center">139</td>
+                                <td class="px-3 py-3 text-center">0M / 1F / <strong>1</strong></td>
+                                <td class="px-3 py-3 text-center font-bold text-emerald-700">0.72%</td>
+                                <td class="px-3 py-3 text-center">0 / 0 / 3</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50">
+                                <td class="px-4 py-3 font-bold text-slate-900">ABM</td>
+                                <td class="px-3 py-3 text-center">G12</td>
+                                <td class="px-3 py-3 text-center font-semibold">1</td>
+                                <td class="px-3 py-3 text-center text-amber-600 font-semibold">2</td>
+                                <td class="px-3 py-3 text-center">52</td>
+                                <td class="px-3 py-3 text-center">0M / 0F / <strong>0</strong></td>
+                                <td class="px-3 py-3 text-center font-bold text-emerald-700">0.00%</td>
+                                <td class="px-3 py-3 text-center">0 / 0 / 1</td>
+                            </tr>
+                            <tr class="bg-slate-50/70 text-slate-500">
+                                <td class="px-4 py-3 font-semibold">GAS</td>
+                                <td class="px-3 py-3 text-center">G12</td>
+                                <td class="px-3 py-3 text-center">0</td>
+                                <td class="px-3 py-3 text-center text-amber-600 font-semibold">1</td>
+                                <td class="px-3 py-3 text-center">—</td>
+                                <td class="px-3 py-3 text-center">—</td>
+                                <td class="px-3 py-3 text-center">Pending</td>
+                                <td class="px-3 py-3 text-center">—</td>
+                            </tr>
+                            <tr class="bg-slate-50/70 text-slate-500">
+                                <td class="px-4 py-3 font-semibold">Arts &amp; Design</td>
+                                <td class="px-3 py-3 text-center">G12</td>
+                                <td class="px-3 py-3 text-center">0</td>
+                                <td class="px-3 py-3 text-center text-amber-600 font-semibold">1</td>
+                                <td class="px-3 py-3 text-center">—</td>
+                                <td class="px-3 py-3 text-center">—</td>
+                                <td class="px-3 py-3 text-center">Pending</td>
+                                <td class="px-3 py-3 text-center">—</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             SECTION 4: COMPLETE 45-SECTION INTERACTIVE DIRECTORY
+             ================================================================= -->
+        <section id="directory" class="reveal space-y-6">
+            <div class="border-b border-slate-200 pb-4">
+                <span class="text-xs font-bold uppercase tracking-widest text-dvrm-700">Section 04 &bull; Complete Unsummarized Dataset</span>
+                <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Complete 45-Section SHS Directory</h2>
+                <p class="text-sm text-slate-600 mt-1">Search, filter by grade or risk status, and click any section row to open its full executive detail card.</p>
+            </div>
+
+            <!-- Interactive Filter & Search Controls -->
+            <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-4">
+                <div class="flex flex-col lg:flex-row gap-4 justify-between">
+                    <!-- Search Input -->
+                    <div class="relative flex-1">
+                        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                        <input
+                            type="text"
+                            id="sectionSearch"
+                            placeholder="Search by Section, Adviser, Track/Strand, Reason, or Intervention..."
+                            class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-dvrm-600 focus:border-dvrm-600 outline-none transition"
+                        >
+                    </div>
+
+                    <!-- Grade Filter Buttons -->
+                    <div class="flex flex-wrap items-center gap-1.5 text-xs font-semibold">
+                        <span class="text-slate-500 mr-1">Grade:</span>
+                        <button onclick="setGradeFilter('ALL')" data-grade-btn="ALL" class="grade-btn px-3 py-2 rounded-lg bg-dvrm-700 text-white cursor-pointer transition">All (45)</button>
+                        <button onclick="setGradeFilter('Grade 11')" data-grade-btn="Grade 11" class="grade-btn px-3 py-2 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer transition">Grade 11 (24)</button>
+                        <button onclick="setGradeFilter('Grade 12')" data-grade-btn="Grade 12" class="grade-btn px-3 py-2 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer transition">Grade 12 (21)</button>
+                    </div>
+                </div>
+
+                <!-- Risk Status Filter Buttons -->
+                <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-100">
+                    <div class="flex flex-wrap items-center gap-1.5 text-xs font-semibold">
+                        <span class="text-slate-500 mr-1">Risk Status:</span>
+                        <button onclick="setRiskFilter('ALL')" data-risk-btn="ALL" class="risk-btn px-3 py-1.5 rounded-lg bg-slate-900 text-white cursor-pointer transition">All</button>
+                        <button onclick="setRiskFilter('High Risk')" data-risk-btn="High Risk" class="risk-btn px-3 py-1.5 rounded-lg bg-red-50 text-red-700 hover:bg-red-100 cursor-pointer transition">High Risk (3)</button>
+                        <button onclick="setRiskFilter('Moderate')" data-risk-btn="Moderate" class="risk-btn px-3 py-1.5 rounded-lg bg-amber-50 text-amber-700 hover:bg-amber-100 cursor-pointer transition">Moderate (9)</button>
+                        <button onclick="setRiskFilter('Low / Zero')" data-risk-btn="Low / Zero" class="risk-btn px-3 py-1.5 rounded-lg bg-emerald-50 text-emerald-700 hover:bg-emerald-100 cursor-pointer transition">Low / Zero (7)</button>
+                        <button onclick="setRiskFilter('Pending')" data-risk-btn="Pending" class="risk-btn px-3 py-1.5 rounded-lg bg-slate-100 text-slate-600 hover:bg-slate-200 cursor-pointer transition">Pending (26)</button>
+                    </div>
+                    <div class="text-xs font-semibold text-slate-500">
+                        Showing <span id="visibleCount" class="text-dvrm-700 font-bold">45</span> of 45 sections
+                    </div>
+                </div>
+            </div>
+
+            <!-- 45-Section Data Table -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                <div class="overflow-x-auto max-h-[600px] overflow-y-auto">
+                    <table class="w-full text-xs text-left border-collapse">
+                        <thead class="bg-dvrm-900 text-white uppercase text-[11px] font-bold sticky top-0 z-10">
+                            <tr>
+                                <th class="px-3 py-3">#</th>
+                                <th class="px-3 py-3">Grade</th>
+                                <th class="px-3 py-3">Track / Strand</th>
+                                <th class="px-3 py-3">Section</th>
+                                <th class="px-3 py-3">Class Adviser</th>
+                                <th class="px-3 py-3 text-center">Enr (M/F/Tot)</th>
+                                <th class="px-3 py-3 text-center">LARDO (M/F/Tot)</th>
+                                <th class="px-3 py-3 text-center">Rate</th>
+                                <th class="px-3 py-3 text-center">Risk Status</th>
+                                <th class="px-3 py-3">Primary Reason</th>
+                                <th class="px-3 py-3">Intervention</th>
+                            </tr>
+                        </thead>
+                        <tbody id="directoryTableBody" class="divide-y divide-slate-100">
+                            <!-- Dynamically populated by JavaScript with all 45 sections -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             SECTION 5: ROOT CAUSES & INTERVENTIONS LOGGED
+             ================================================================= -->
+        <section id="causes" class="reveal space-y-6">
+            <div class="border-b border-slate-200 pb-4">
+                <span class="text-xs font-bold uppercase tracking-widest text-dvrm-700">Section 05 &bull; Diagnostic Analysis</span>
+                <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Root Causes &amp; Interventions Logged</h2>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- Root Causes Table -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                    <div class="px-6 py-4 bg-dvrm-900 text-white">
+                        <h3 class="font-display font-bold text-base"><i class="fa-solid fa-magnifying-glass-chart text-gold-400 mr-2"></i>Primary Reasons for Absences</h3>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-xs sm:text-sm text-left">
+                            <thead class="bg-slate-50 text-slate-600 uppercase text-[11px] font-bold border-b border-slate-200">
+                                <tr>
+                                    <th class="px-4 py-3">Primary Reason</th>
+                                    <th class="px-3 py-3 text-center">Sections</th>
+                                    <th class="px-3 py-3 text-center">LARDO Learners</th>
+                                    <th class="px-3 py-3 text-center">Share (%)</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100">
+                                <tr><td class="px-4 py-3 font-semibold text-slate-800">Lack of Interest / Motivation</td><td class="px-3 py-3 text-center">3</td><td class="px-3 py-3 text-center font-bold text-red-600">15</td><td class="px-3 py-3 text-center font-bold">32.6%</td></tr>
+                                <tr><td class="px-4 py-3 font-semibold text-slate-800">Health / Illness</td><td class="px-3 py-3 text-center">2</td><td class="px-3 py-3 text-center font-bold text-red-600">12</td><td class="px-3 py-3 text-center font-bold">26.1%</td></tr>
+                                <tr><td class="px-4 py-3 font-semibold text-slate-800">Family Problems</td><td class="px-3 py-3 text-center">3</td><td class="px-3 py-3 text-center font-bold text-amber-700">6</td><td class="px-3 py-3 text-center font-bold">13.0%</td></tr>
+                                <tr><td class="px-4 py-3 font-semibold text-slate-800">Working Student / Part-Time Job</td><td class="px-3 py-3 text-center">2</td><td class="px-3 py-3 text-center font-bold text-amber-700">5</td><td class="px-3 py-3 text-center font-bold">10.9%</td></tr>
+                                <tr class="bg-amber-50/40"><td class="px-4 py-3 font-semibold text-slate-700">Not Specified <span class="text-[11px] text-slate-500">(ACADEMICS 3, TECH-PRO 5)</span></td><td class="px-3 py-3 text-center">2</td><td class="px-3 py-3 text-center font-bold">4</td><td class="px-3 py-3 text-center font-bold">8.7%</td></tr>
+                                <tr><td class="px-4 py-3 font-semibold text-slate-800">Multiple Factors</td><td class="px-3 py-3 text-center">1</td><td class="px-3 py-3 text-center font-bold">2</td><td class="px-3 py-3 text-center font-bold">4.3%</td></tr>
+                                <tr><td class="px-4 py-3 font-semibold text-slate-800">Tardiness / Habitual Absences</td><td class="px-3 py-3 text-center">1</td><td class="px-3 py-3 text-center font-bold">2</td><td class="px-3 py-3 text-center font-bold">4.3%</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Interventions Table -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden flex flex-col">
+                    <div class="px-6 py-4 bg-slate-900 text-white">
+                        <h3 class="font-display font-bold text-base"><i class="fa-solid fa-hands-holding-child text-gold-400 mr-2"></i>Interventions Logged</h3>
+                    </div>
+                    <div class="overflow-x-auto flex-1">
+                        <table class="w-full text-xs sm:text-sm text-left">
+                            <thead class="bg-slate-50 text-slate-600 uppercase text-[11px] font-bold border-b border-slate-200">
+                                <tr>
+                                    <th class="px-4 py-3">Intervention Type</th>
+                                    <th class="px-3 py-3 text-center">Sections</th>
+                                    <th class="px-3 py-3 text-center">LARDO Learners</th>
+                                    <th class="px-3 py-3 text-center">Share (%)</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100">
+                                <tr><td class="px-4 py-3.5 font-semibold text-slate-800">Parent-Teacher Conference (PTC)</td><td class="px-3 py-3.5 text-center">8</td><td class="px-3 py-3.5 text-center font-bold text-dvrm-700">31</td><td class="px-3 py-3.5 text-center font-bold">67.4%</td></tr>
+                                <tr><td class="px-4 py-3.5 font-semibold text-slate-800">Student-Teacher Conference</td><td class="px-3 py-3.5 text-center">2</td><td class="px-3 py-3.5 text-center font-bold text-dvrm-700">6</td><td class="px-3 py-3.5 text-center font-bold">13.0%</td></tr>
+                                <tr><td class="px-4 py-3.5 font-semibold text-slate-800">Parent Call / Communication</td><td class="px-3 py-3.5 text-center">2</td><td class="px-3 py-3.5 text-center font-bold text-dvrm-700">5</td><td class="px-3 py-3.5 text-center font-bold">10.9%</td></tr>
+                                <tr class="bg-amber-50/40"><td class="px-4 py-3.5 font-semibold text-slate-700">Not Specified <span class="text-[11px] text-slate-500">(ACADEMICS 3, TECH-PRO 5)</span></td><td class="px-3 py-3.5 text-center">2</td><td class="px-3 py-3.5 text-center font-bold text-amber-700">4</td><td class="px-3 py-3.5 text-center font-bold">8.7%</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="p-4 bg-dvrm-50 border-t border-dvrm-100 text-xs text-dvrm-900">
+                        <i class="fa-solid fa-circle-info text-dvrm-700 mr-1"></i>
+                        <strong>Insight:</strong> 91.3% of reported LARDO cases have documented school-level interventions, led overwhelmingly by Parent-Teacher Conferences (67.4%).
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             SECTION 6: DATA QUALITY NOTES, RECOMMENDATIONS & SDO CHECKLIST
+             ================================================================= -->
+        <section id="recommendations" class="reveal space-y-6">
+            <div class="border-b border-slate-200 pb-4">
+                <span class="text-xs font-bold uppercase tracking-widest text-dvrm-700">Section 06 &bull; Action Plan</span>
+                <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Data Quality Notes &amp; SDO Action Checklist</h2>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Actionable Recommendations Cards -->
+                <div class="lg:col-span-7 space-y-4">
+                    <div class="bg-white rounded-2xl p-5 shadow-sm border-l-4 border-amber-500">
+                        <h3 class="font-display font-bold text-slate-900 text-base flex items-center gap-2">
+                            <i class="fa-solid fa-clock-rotate-left text-amber-500"></i> 1. Follow Up on 26 Pending Submissions (57.8%)
+                        </h3>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">
+                            Prioritize collecting 2nd Term data from the <strong>17 pending Grade 11 sections</strong>
+                            (<em>ACADEMICS 4–13, TECH-PRO 1–2, 4, 7–8, 10–11</em>) and <strong>9 pending Grade 12 sections</strong>
+                            (<em>ABM 1, 3; GAS; HUMSS 4–5; STEM 1; ARTS &amp; DESIGN; HI 3–4</em>) prior to finalizing the school-wide SMEA submission.
+                        </p>
+                    </div>
+
+                    <div class="bg-white rounded-2xl p-5 shadow-sm border-l-4 border-blue-600">
+                        <h3 class="font-display font-bold text-slate-900 text-base flex items-center gap-2">
+                            <i class="fa-solid fa-database text-blue-600"></i> 2. Standardize Missing Data Fields
+                        </h3>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">
+                            Populate the missing <strong>Class Adviser names</strong> for reported sections (<em>HUMSS 1, HUMSS 2, HUMSS 3, STEM 2</em>), and record the missing
+                            <strong>Primary Reasons and Interventions</strong> for <em>ACADEMICS 3</em> (2 LARDO) and <em>TECH-PRO 5</em> (2 LARDO).
+                        </p>
+                    </div>
+
+                    <div class="bg-white rounded-2xl p-5 shadow-sm border-l-4 border-dvrm-700">
+                        <h3 class="font-display font-bold text-slate-900 text-base flex items-center gap-2">
+                            <i class="fa-solid fa-bullseye text-dvrm-700"></i> 3. Deploy Targeted Track &amp; Gender Interventions
+                        </h3>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">
+                            Pair PTCs with <strong>home visitations</strong> for Tech-Pro male learners (<em>Lack of Interest / Motivation</em>),
+                            conduct <strong>health &amp; guidance check-ins</strong> for TVL-HE High-Risk sections (<em>HE 2, HEI 1</em>), and implement
+                            <strong>flexible/modular catch-up plans</strong> for working students in TVL-IA (<em>HI 1, HI 2</em>).
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Interactive SDO Follow-Up Checklist -->
+                <div class="lg:col-span-5 bg-white rounded-2xl p-6 shadow-sm border border-slate-200 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="font-display font-bold text-slate-900 text-base">SDO Action Tracker</h3>
+                            <span id="checklistPercent" class="text-xs font-extrabold text-dvrm-700 bg-dvrm-100 px-2.5 py-1 rounded-full">0% Complete</span>
+                        </div>
+                        <!-- Live Progress Bar -->
+                        <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden mb-5">
+                            <div id="checklistBar" class="h-full bg-gradient-to-r from-dvrm-600 to-gold-500 transition-all duration-300" style="width: 0%"></div>
+                        </div>
+
+                        <!-- Interactive Checkboxes -->
+                        <div class="space-y-3 text-xs sm:text-sm text-slate-700">
+                            <label class="flex items-start gap-3 p-2.5 rounded-xl hover:bg-slate-50 cursor-pointer border border-transparent hover:border-slate-200 transition">
+                                <input type="checkbox" class="sdo-check mt-1 w-4 h-4 accent-dvrm-700 rounded cursor-pointer" onchange="updateChecklist()">
+                                <span>Issue reminder memo for 17 pending Grade 11 sections</span>
+                            </label>
+                            <label class="flex items-start gap-3 p-2.5 rounded-xl hover:bg-slate-50 cursor-pointer border border-transparent hover:border-slate-200 transition">
+                                <input type="checkbox" class="sdo-check mt-1 w-4 h-4 accent-dvrm-700 rounded cursor-pointer" onchange="updateChecklist()">
+                                <span>Collect 9 pending Grade 12 reports (incl. GAS &amp; Arts &amp; Design)</span>
+                            </label>
+                            <label class="flex items-start gap-3 p-2.5 rounded-xl hover:bg-slate-50 cursor-pointer border border-transparent hover:border-slate-200 transition">
+                                <input type="checkbox" class="sdo-check mt-1 w-4 h-4 accent-dvrm-700 rounded cursor-pointer" onchange="updateChecklist()">
+                                <span>Encode adviser names for HUMSS 1–3 &amp; STEM 2</span>
+                            </label>
+                            <label class="flex items-start gap-3 p-2.5 rounded-xl hover:bg-slate-50 cursor-pointer border border-transparent hover:border-slate-200 transition">
+                                <input type="checkbox" class="sdo-check mt-1 w-4 h-4 accent-dvrm-700 rounded cursor-pointer" onchange="updateChecklist()">
+                                <span>Update reasons &amp; interventions for ACADEMICS 3 &amp; TECH-PRO 5</span>
+                            </label>
+                            <label class="flex items-start gap-3 p-2.5 rounded-xl hover:bg-slate-50 cursor-pointer border border-transparent hover:border-slate-200 transition">
+                                <input type="checkbox" class="sdo-check mt-1 w-4 h-4 accent-dvrm-700 rounded cursor-pointer" onchange="updateChecklist()">
+                                <span>Schedule home visitations &amp; health check-ins for HE 2, TECH-PRO 3, HEI 1</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             SECTION 7: OFFICIAL SIGNATORIES
+             ================================================================= -->
+        <section id="signatories" class="reveal">
+            <div class="bg-white rounded-2xl p-8 shadow-sm border border-slate-200">
+                <div class="text-center mb-8">
+                    <span class="text-xs font-bold uppercase tracking-widest text-dvrm-700">Official Attestation</span>
+                    <h2 class="font-display text-2xl font-extrabold text-slate-900 mt-1">Signatories &amp; Endorsement</h2>
+                </div>
+
+                <!-- Balanced 4-Column Responsive Signatories Grid -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 text-center">
+                    <!-- Prepared By -->
+                    <div class="p-4 flex flex-col justify-between">
+                        <p class="text-xs uppercase tracking-wider text-slate-500 font-semibold mb-8">Prepared by:</p>
+                        <div>
+                            <div class="border-b-2 border-slate-800 pb-1.5 font-display font-extrabold text-slate-900 text-sm sm:text-base">
+                                MHUDDY T. DAGATAN
+                            </div>
+                            <p class="text-xs text-slate-600 mt-1.5 font-medium">SHS LARDO / SMEA Focal Person</p>
+                        </div>
+                    </div>
+
+                    <!-- Noted By -->
+                    <div class="p-4 flex flex-col justify-between">
+                        <p class="text-xs uppercase tracking-wider text-slate-500 font-semibold mb-8">Noted by:</p>
+                        <div>
+                            <div class="border-b-2 border-slate-800 pb-1.5 font-display font-extrabold text-slate-900 text-sm sm:text-base">
+                                AIMEE A. NACORDA
+                            </div>
+                            <p class="text-xs text-slate-600 mt-1.5 font-medium">Senior High School Coordinator</p>
+                        </div>
+                    </div>
+
+                    <!-- Verified By -->
+                    <div class="p-4 flex flex-col justify-between">
+                        <p class="text-xs uppercase tracking-wider text-slate-500 font-semibold mb-8">Verified by:</p>
+                        <div>
+                            <div class="border-b-2 border-slate-800 pb-1.5 font-display font-extrabold text-slate-900 text-sm sm:text-base">
+                                JOY T. GO
+                            </div>
+                            <p class="text-xs text-slate-600 mt-1.5 font-medium">Head Teacher V, Assisting Principal</p>
+                        </div>
+                    </div>
+
+                    <!-- Approved By -->
+                    <div class="p-4 flex flex-col justify-between">
+                        <p class="text-xs uppercase tracking-wider text-slate-500 font-semibold mb-8">Approved by:</p>
+                        <div>
+                            <div class="border-b-2 border-slate-800 pb-1.5 font-display font-extrabold text-slate-900 text-sm sm:text-base">
+                                ROSEMARIE O. NOVAVOS, DevEdD
+                            </div>
+                            <p class="text-xs text-slate-600 mt-1.5 font-medium">School Principal — DVRMNHS</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- =====================================================================
+         FOOTER
+         ===================================================================== -->
+    <footer class="bg-dvrm-950 text-dvrm-200 py-8 border-t border-gold-400/30 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+            <div>
+                <p class="font-bold text-white">Don Vicente Rama Memorial National High School</p>
+                <p class="text-dvrm-300">Macopa Street, Basak Pardo, Cebu City &bull; Schools Division of Cebu City</p>
+            </div>
+            <div class="text-dvrm-300 text-center sm:text-right">
+                <p>Senior High School 2nd Term LARDO Executive Dashboard</p>
+                <p class="text-gold-300/80">Prepared for SDO Cebu City Presentation</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =====================================================================
+         SECTION DETAIL MODAL (OPENS WHEN CLICKING ANY ROW IN THE 45-SECTION TABLE)
+         ===================================================================== -->
+    <div id="sectionModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop" onclick="closeModalOnBackdrop(event)">
+        <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl overflow-hidden border border-slate-200 transform transition-all">
+            <div class="bg-dvrm-900 text-white px-6 py-4 flex items-center justify-between">
+                <div>
+                    <span id="modalGradeTrack" class="text-[11px] uppercase tracking-wider text-gold-300 font-bold">Grade &bull; Track</span>
+                    <h3 id="modalSectionName" class="font-display text-xl font-extrabold">Section Name</h3>
+                </div>
+                <button onclick="closeModal()" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center text-white cursor-pointer transition" aria-label="Close Modal">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="p-6 space-y-4 text-sm">
+                <div class="flex items-center justify-between">
+                    <span class="text-slate-500 text-xs font-semibold uppercase">Class Adviser</span>
+                    <span id="modalAdviser" class="font-bold text-slate-900">—</span>
+                </div>
+                <div class="flex items-center justify-between">
+                    <span class="text-slate-500 text-xs font-semibold uppercase">Risk Classification</span>
+                    <span id="modalRiskBadge" class="px-2.5 py-1 rounded-full text-xs font-bold">—</span>
+                </div>
+                <div class="grid grid-cols-3 gap-3 pt-2">
+                    <div class="bg-slate-50 p-3 rounded-xl text-center border border-slate-100">
+                        <span class="block text-[11px] text-slate-500">Enrollment</span>
+                        <span id="modalEnr" class="font-display text-lg font-extrabold text-slate-900">—</span>
+                        <span id="modalEnrMF" class="block text-[10px] text-slate-500">—</span>
+                    </div>
+                    <div class="bg-red-50 p-3 rounded-xl text-center border border-red-100">
+                        <span class="block text-[11px] text-red-600">LARDO Count</span>
+                        <span id="modalLardo" class="font-display text-lg font-extrabold text-red-700">—</span>
+                        <span id="modalLardoMF" class="block text-[10px] text-red-500">—</span>
+                    </div>
+                    <div class="bg-amber-50 p-3 rounded-xl text-center border border-amber-100">
+                        <span class="block text-[11px] text-amber-700">LARDO Rate</span>
+                        <span id="modalRate" class="font-display text-lg font-extrabold text-amber-800">—</span>
+                        <span class="block text-[10px] text-amber-600">5+ Absences</span>
+                    </div>
+                </div>
+                <div class="border-t border-slate-100 pt-3 space-y-2 text-xs">
+                    <div>
+                        <span class="text-slate-500 font-semibold uppercase block">Primary Reason for Absences:</span>
+                        <span id="modalReason" class="text-slate-800 font-medium text-sm">—</span>
+                    </div>
+                    <div>
+                        <span class="text-slate-500 font-semibold uppercase block">Intervention Taken:</span>
+                        <span id="modalIntervention" class="text-dvrm-800 font-semibold text-sm">—</span>
+                    </div>
+                </div>
+            </div>
+            <div class="px-6 py-3 bg-slate-50 border-t border-slate-100 flex justify-end">
+                <button onclick="closeModal()" class="px-4 py-2 rounded-lg bg-dvrm-800 hover:bg-dvrm-700 text-white text-xs font-bold cursor-pointer transition">Close Details</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         JAVASCRIPT: COMPLETE 45-SECTION DATA, CHARTS, FILTERS & EFFECTS
+         ===================================================================== -->
+    <script>
+        /* ===================================================================
+           1. COMPLETE UNSUMMARIZED 45-SECTION DATASET
+           24 Grade 11 Sections + 21 Grade 12 Sections = 45 Total Sections
+           =================================================================== */
+        const sectionsData = [
+            // --- GRADE 11 (24 SECTIONS) ---
+            { id: 1,  grade: 'Grade 11', track: 'Academic',  section: 'ACADEMICS 1',  adviser: 'ROSFEL T. YLAYA',          enrM: 21, enrF: 34, enrT: 55, lardoM: 0, lardoF: 0, lardoT: 0, rate: '0.00%',  risk: 'Low / Zero', reason: '-',                             intervention: '-' },
+            { id: 2,  grade: 'Grade 11', track: 'Academic',  section: 'ACADEMICS 2',  adviser: 'JEFFREY S. VIBAR',         enrM: 32, enrF: 20, enrT: 52, lardoM: 1, lardoF: 0, lardoT: 1, rate: '1.92%',  risk: 'Low / Zero', reason: 'Family Problems',               intervention: 'Student-Teacher Conference' },
+            { id: 3,  grade: 'Grade 11', track: 'Academic',  section: 'ACADEMICS 3',  adviser: 'JOLIE ANN R. CARTUCIANO',  enrM: 15, enrF: 39, enrT: 54, lardoM: 0, lardoF: 2, lardoT: 2, rate: '3.70%',  risk: 'Moderate',   reason: 'Not Specified',                 intervention: 'Not Specified' },
+            { id: 4,  grade: 'Grade 11', track: 'Academic',  section: 'ACADEMICS 4',  adviser: 'Unencoded',                enrM: null, enrF: null, enrT: null, lardoM: null, lardoF: null, lardoT: null, rate: 'Pending', risk: 'Pending', reason: 'Pending Submission', intervention: 'Pending Submission' },
+            { id: 5,  grade: 'Grade 11', track: 'Academic',  section: 'ACADEMICS 5',  adviser: 'Unencoded',                enrM: null, enrF: null, enrT: null, lardoM: null, lardoF: null, lardoT: null, rate: 'Pending', risk: 'Pending', reason: 'Pending Submission', intervention: 'Pending Submission' },
+            { id: 6,  grade: 'Grade 11', track: 'Academic',  section: 'ACADEMICS 6',  adviser: 'Unencoded',                enrM: null, enrF: null, enrT: null, lardoM: null, lardoF: null, lardoT: null, rate: 'Pending', risk: 'Pending', reason: 'Pending Submission', intervention: 'Pending Submission' },
+            { id: 7,  grade: 'Grade 11', track: 'Academic',  section: 'ACADEMICS 7',  adviser: 'Unencoded',                enrM: null, enrF: null, enrT: null, lardoM: null, lardoF: null, lardoT: null, rate: 'Pending', risk: 'Pending', reason: 'Pending Submission', intervention: 'Pending Submission' },
+            { id: 8,  grade: 'Grade 11', track: 'Academic',  section: 'ACADEMICS 8',  adviser: 'Unencoded',                enrM: null, enrF: null, enrT: null, lardoM: null, lardoF: null, lardoT: null, rate: 'Pending', risk: 'Pending', reason: 'Pending Submission', intervention: 'Pending Submission' },
+            { id: 9,  grade: 'Grade 11', track: 'Academic',  section: 'ACADEMICS 9',  adviser: 'Unencoded',                enrM: null, enrF: null, enrT: null, lardoM: null, lardoF: null, lardoT: null, rate: 'Pending', risk: 'Pending', reason: 'Pending Submission', intervention: 'Pending Submission' },
+            { id: 10, grade: 'Grade 11', track: 'Academic',  section: 'ACADEMICS 10', adviser: 'Unencoded',                enrM: null, enrF: null, enrT: null, lardoM: null, lardoF: null, lardoT: null, rate: 'Pending', risk: 'Pending', reason: 'Pending Submission', intervention: 'Pending Submission' },
+            { id: 11, grade: 'Grade 11', track: 'Academic',  section: 'ACADEMICS 11', adviser: 'Unencoded',                enrM: null, enrF: null, enrT: null, lardoM: null, lardoF: null, lardoT: null, rate: 'Pending', risk: 'Pending', reason: 'Pending Submission', intervention: 'Pending Submission' },
+            { id: 12, grade: 'Grade 11', track: 'Academic',  section: 'ACADEMICS 12', adviser: 'Unencoded',                enrM: null, enrF: null, enrT: null, lardoM: null, lardoF: null, lardoT: null, rate: 'Pending', risk: 'Pending', reason: 'Pending Submission', intervention: 'Pending Submission' },
+            { id: 13, grade: 'Grade 11', track: 'Academic',  section: 'ACADEMICS 13', adviser: 'Unencoded',                enrM: null, enrF: null, enrT: null, lardoM: null, lardoF: null, lardoT: null, rate: 'Pending', risk: 'Pending', reason: 'Pending Submission', intervention: 'Pending Submission' },
+            { id: 14, grade: 'Grade 11', track: 'Tech-Pro',  section: 'TECH-PRO 1',   adviser: 'Unencoded',                enrM: null, enrF: null, enrT: null, lardoM: null, lardoF: null, lardoT: null, rate: 'Pending', risk: 'Pending', reason: 'Pending Submission', intervention: 'Pending Submission' },
+            { id: 15, grade: 'Grade 11', track: 'Tech-Pro',  section: 'TECH-PRO 2',   adviser: 'Unencoded',                enrM: null, enrF: null, enrT: null, lardoM: null, lardoF: null, lardoT: null, rate: 'Pending', risk: 'Pending', reason: 'Pending Submission', intervention: 'Pending Submission' },
+            { id: 16, grade: 'Grade 11', track: 'Tech-Pro',  section: 'TECH-PRO 3',   adviser: 'JUSCEL C. ABAD',           enrM: 37, enrF: 16, enrT: 53, lardoM: 8, lardoF: 0, lardoT: 8, rate: '15.09%', risk: 'High Risk',  reason: 'Lack of Interest / Motivation', intervention: 'Parent-Teacher Conference (PTC)' },
+            { id: 17, grade: 'Grade 11', track: 'Tech-Pro',  section: 'TECH-PRO 4',   adviser: 'Unencoded',                enrM: null, enrF: null, enrT: null, lardoM: null, lardoF: null, lardoT: null, rate: 'Pending', risk: 'Pending', reason: 'Pending Submission', intervention: 'Pending Submission' },
+            { id: 18, grade: 'Grade 11', track: 'Tech-Pro',  section: 'TECH-PRO 5',   adviser: 'TERESA C. SALVADO',        enrM: 18, enrF: 19, enrT: 37, lardoM: 1, lardoF: 1, lardoT: 2, rate: '5.41%',  risk: 'Moderate',   reason: 'Not Specified',                 intervention: 'Not Specified' },
+            { id: 19, grade: 'Grade 11', track: 'Tech-Pro',  section: 'TECH-PRO 6',   adviser: 'ARIANE JADE G. BULIGAO',   enrM: 45, enrF: 7,  enrT: 52, lardoM: 5, lardoF: 0, lardoT: 5, rate: '9.62%',  risk: 'Moderate',   reason: 'Lack of Interest / Motivation', intervention: 'Parent-Teacher Conference (PTC)' },
+            { id: 20, grade: 'Grade 11', track: 'Tech-Pro',  section: 'TECH-PRO 7',   adviser: 'Unencoded',                enrM: null, enrF: null, enrT: null, lardoM: null, lardoF: null, lardoT: null, rate: 'Pending', risk: 'Pending', reason: 'Pending Submission', intervention: 'Pending Submission' },
+            { id: 21, grade: 'Grade 11', track: 'Tech-Pro',  section: 'TECH-PRO 8',   adviser: 'Unencoded',                enrM: null, enrF: null, enrT: null, lardoM: null, lardoF: null, lardoT: null, rate: 'Pending', risk: 'Pending', reason: 'Pending Submission', intervention: 'Pending Submission' },
+            { id: 22, grade: 'Grade 11', track: 'Tech-Pro',  section: 'TECH-PRO 9',   adviser: 'AIME M. PLADIAS',          enrM: 10, enrF: 38, enrT: 48, lardoM: 2, lardoF: 2, lardoT: 4, rate: '8.33%',  risk: 'Moderate',   reason: 'Family Problems',               intervention: 'Parent-Teacher Conference (PTC)' },
+            { id: 23, grade: 'Grade 11', track: 'Tech-Pro',  section: 'TECH-PRO 10',  adviser: 'Unencoded',                enrM: null, enrF: null, enrT: null, lardoM: null, lardoF: null, lardoT: null, rate: 'Pending', risk: 'Pending', reason: 'Pending Submission', intervention: 'Pending Submission' },
+            { id: 24, grade: 'Grade 11', track: 'Tech-Pro',  section: 'TECH-PRO 11',  adviser: 'Unencoded',                enrM: null, enrF: null, enrT: null, lardoM: null, lardoF: null, lardoT: null, rate: 'Pending', risk: 'Pending', reason: 'Pending Submission', intervention: 'Pending Submission' },
+
+            // --- GRADE 12 (21 SECTIONS) ---
+            { id: 25, grade: 'Grade 12', track: 'ABM',           section: 'ABM 1',         adviser: 'Unencoded',                enrM: null, enrF: null, enrT: null, lardoM: null, lardoF: null, lardoT: null, rate: 'Pending', risk: 'Pending', reason: 'Pending Submission', intervention: 'Pending Submission' },
+            { id: 26, grade: 'Grade 12', track: 'ABM',           section: 'ABM 2',         adviser: 'JENNIFER D. SANCHEZ',      enrM: 22, enrF: 30, enrT: 52, lardoM: 0, lardoF: 0, lardoT: 0, rate: '0.00%',  risk: 'Low / Zero', reason: '-',                             intervention: '-' },
+            { id: 27, grade: 'Grade 12', track: 'ABM',           section: 'ABM 3',         adviser: 'Unencoded',                enrM: null, enrF: null, enrT: null, lardoM: null, lardoF: null, lardoT: null, rate: 'Pending', risk: 'Pending', reason: 'Pending Submission', intervention: 'Pending Submission' },
+            { id: 28, grade: 'Grade 12', track: 'GAS',           section: 'GAS',           adviser: 'Unencoded',                enrM: null, enrF: null, enrT: null, lardoM: null, lardoF: null, lardoT: null, rate: 'Pending', risk: 'Pending', reason: 'Pending Submission', intervention: 'Pending Submission' },
+            { id: 29, grade: 'Grade 12', track: 'HUMSS',         section: 'HUMSS 1',       adviser: 'Not Specified',            enrM: 11, enrF: 35, enrT: 46, lardoM: 0, lardoF: 1, lardoT: 1, rate: '2.17%',  risk: 'Low / Zero', reason: 'Family Problems',               intervention: 'Parent-Teacher Conference (PTC)' },
+            { id: 30, grade: 'Grade 12', track: 'HUMSS',         section: 'HUMSS 2',       adviser: 'Not Specified',            enrM: 15, enrF: 31, enrT: 46, lardoM: 0, lardoF: 0, lardoT: 0, rate: '0.00%',  risk: 'Low / Zero', reason: '-',                             intervention: '-' },
+            { id: 31, grade: 'Grade 12', track: 'HUMSS',         section: 'HUMSS 3',       adviser: 'Not Specified',            enrM: 18, enrF: 29, enrT: 47, lardoM: 0, lardoF: 0, lardoT: 0, rate: '0.00%',  risk: 'Low / Zero', reason: '-',                             intervention: '-' },
+            { id: 32, grade: 'Grade 12', track: 'HUMSS',         section: 'HUMSS 4',       adviser: 'Unencoded',                enrM: null, enrF: null, enrT: null, lardoM: null, lardoF: null, lardoT: null, rate: 'Pending', risk: 'Pending', reason: 'Pending Submission', intervention: 'Pending Submission' },
+            { id: 33, grade: 'Grade 12', track: 'HUMSS',         section: 'HUMSS 5',       adviser: 'Unencoded',                enrM: null, enrF: null, enrT: null, lardoM: null, lardoF: null, lardoT: null, rate: 'Pending', risk: 'Pending', reason: 'Pending Submission', intervention: 'Pending Submission' },
+            { id: 34, grade: 'Grade 12', track: 'STEM',          section: 'STEM 1',        adviser: 'Unencoded',                enrM: null, enrF: null, enrT: null, lardoM: null, lardoF: null, lardoT: null, rate: 'Pending', risk: 'Pending', reason: 'Pending Submission', intervention: 'Pending Submission' },
+            { id: 35, grade: 'Grade 12', track: 'STEM',          section: 'STEM 2',        adviser: 'Not Specified',            enrM: 26, enrF: 23, enrT: 49, lardoM: 1, lardoF: 1, lardoT: 2, rate: '4.08%',  risk: 'Moderate',   reason: 'Multiple Factors',              intervention: 'Parent-Teacher Conference (PTC)' },
+            { id: 36, grade: 'Grade 12', track: 'STEM',          section: 'STEM 3',        adviser: 'JOHN JOHNSON S. MIRANDA',  enrM: 21, enrF: 31, enrT: 52, lardoM: 0, lardoF: 0, lardoT: 0, rate: '0.00%',  risk: 'Low / Zero', reason: '-',                             intervention: '-' },
+            { id: 37, grade: 'Grade 12', track: 'Arts & Design', section: 'ARTS & DESIGN', adviser: 'Unencoded',                enrM: null, enrF: null, enrT: null, lardoM: null, lardoF: null, lardoT: null, rate: 'Pending', risk: 'Pending', reason: 'Pending Submission', intervention: 'Pending Submission' },
+            { id: 38, grade: 'Grade 12', track: 'TVL - HE',      section: 'HE 1',          adviser: 'MERIEFER U. TORREFRANCA',  enrM: 25, enrF: 24, enrT: 49, lardoM: 0, lardoF: 2, lardoT: 2, rate: '4.08%',  risk: 'Moderate',   reason: 'Lack of Interest / Motivation', intervention: 'Parent-Teacher Conference (PTC)' },
+            { id: 39, grade: 'Grade 12', track: 'TVL - HE',      section: 'HE 2',          adviser: 'NEREME T. OLIVA',          enrM: 19, enrF: 25, enrT: 44, lardoM: 3, lardoF: 4, lardoT: 7, rate: '15.91%', risk: 'High Risk',  reason: 'Health / Illness',              intervention: 'Parent-Teacher Conference (PTC)' },
+            { id: 40, grade: 'Grade 12', track: 'TVL - HE',      section: 'HEI 1',         adviser: 'NOLIE B. ENTERO',          enrM: 27, enrF: 12, enrT: 39, lardoM: 4, lardoF: 1, lardoT: 5, rate: '12.82%', risk: 'High Risk',  reason: 'Health / Illness',              intervention: 'Student-Teacher Conference' },
+            { id: 41, grade: 'Grade 12', track: 'TVL - HE',      section: 'HEI 2',         adviser: 'MARICAR S. TUMULAK',       enrM: 19, enrF: 11, enrT: 30, lardoM: 2, lardoF: 0, lardoT: 2, rate: '6.67%',  risk: 'Moderate',   reason: 'Tardiness / Habitual Absences', intervention: 'Parent-Teacher Conference (PTC)' },
+            { id: 42, grade: 'Grade 12', track: 'TVL - IA',      section: 'HI 1',          adviser: 'JOVIE P. MAQUILING',       enrM: 26, enrF: 11, enrT: 37, lardoM: 1, lardoF: 1, lardoT: 2, rate: '5.41%',  risk: 'Moderate',   reason: 'Working Student / Part-Time Job', intervention: 'Parent Call / Communication' },
+            { id: 43, grade: 'Grade 12', track: 'TVL - IA',      section: 'HI 2',          adviser: 'MA. EDESA B. CORDOVA',     enrM: 31, enrF: 8,  enrT: 39, lardoM: 3, lardoF: 0, lardoT: 3, rate: '7.69%',  risk: 'Moderate',   reason: 'Working Student / Part-Time Job', intervention: 'Parent Call / Communication' },
+            { id: 44, grade: 'Grade 12', track: 'TVL - IA',      section: 'HI 3',          adviser: 'Unencoded',                enrM: null, enrF: null, enrT: null, lardoM: null, lardoF: null, lardoT: null, rate: 'Pending', risk: 'Pending', reason: 'Pending Submission', intervention: 'Pending Submission' },
+            { id: 45, grade: 'Grade 12', track: 'TVL - IA',      section: 'HI 4',          adviser: 'Unencoded',                enrM: null, enrF: null, enrT: null, lardoM: null, lardoF: null, lardoT: null, rate: 'Pending', risk: 'Pending', reason: 'Pending Submission', intervention: 'Pending Submission' }
+        ];
+
+        /* ===================================================================
+           2. DIRECTORY TABLE RENDERING, SEARCH & FILTER LOGIC
+           =================================================================== */
+        let activeGradeFilter = 'ALL';
+        let activeRiskFilter = 'ALL';
+
+        function getRiskBadgeHTML(risk) {
+            if (risk === 'High Risk') return '<span class="px-2 py-0.5 rounded-full bg-red-100 text-red-700 font-bold text-[11px]">High Risk</span>';
+            if (risk === 'Moderate')  return '<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 font-bold text-[11px]">Moderate</span>';
+            if (risk === 'Low / Zero') return '<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 font-bold text-[11px]">Low / Zero</span>';
+            return '<span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-500 font-semibold text-[11px]">Pending</span>';
+        }
+
+        function renderDirectoryTable() {
+            const tbody = document.getElementById('directoryTableBody');
+            const searchQuery = document.getElementById('sectionSearch').value.toLowerCase().trim();
+
+            const filtered = sectionsData.filter(item => {
+                const matchesGrade = activeGradeFilter === 'ALL' || item.grade === activeGradeFilter;
+                const matchesRisk  = activeRiskFilter === 'ALL' || item.risk === activeRiskFilter;
+                const matchesQuery = !searchQuery ||
+                    item.section.toLowerCase().includes(searchQuery) ||
+                    item.adviser.toLowerCase().includes(searchQuery) ||
+                    item.track.toLowerCase().includes(searchQuery) ||
+                    item.reason.toLowerCase().includes(searchQuery) ||
+                    item.intervention.toLowerCase().includes(searchQuery);
+                return matchesGrade && matchesRisk && matchesQuery;
+            });
+
+            document.getElementById('visibleCount').textContent = filtered.length;
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="11" class="px-6 py-8 text-center text-slate-500">No sections match your current search or filter criteria.</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = filtered.map(item => {
+                const enrText = item.enrT !== null ? `${item.enrM} / ${item.enrF} / <strong>${item.enrT}</strong>` : '<span class="text-slate-400">—</span>';
+                const lardoText = item.lardoT !== null ? `${item.lardoM} / ${item.lardoF} / <strong class="${item.lardoT > 0 ? 'text-red-600' : 'text-emerald-700'}">${item.lardoT}</strong>` : '<span class="text-slate-400">—</span>';
+                const rowBg = item.risk === 'High Risk' ? 'bg-red-50/40 hover:bg-red-50' : (item.risk === 'Pending' ? 'bg-slate-50/50 hover:bg-slate-100/70 text-slate-500' : 'hover:bg-dvrm-50/50');
+
+                return `
+                    <tr onclick="openSectionModal(${item.id})" class="${rowBg} cursor-pointer transition">
+                        <td class="px-3 py-2.5 font-mono text-slate-400">${item.id}</td>
+                        <td class="px-3 py-2.5 font-medium">${item.grade}</td>
+                        <td class="px-3 py-2.5">${item.track}</td>
+                        <td class="px-3 py-2.5 font-bold text-slate-900">${item.section}</td>
+                        <td class="px-3 py-2.5">${item.adviser}</td>
+                        <td class="px-3 py-2.5 text-center">${enrText}</td>
+                        <td class="px-3 py-2.5 text-center">${lardoText}</td>
+                        <td class="px-3 py-2.5 text-center font-bold">${item.rate}</td>
+                        <td class="px-3 py-2.5 text-center">${getRiskBadgeHTML(item.risk)}</td>
+                        <td class="px-3 py-2.5">${item.reason}</td>
+                        <td class="px-3 py-2.5">${item.intervention}</td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function setGradeFilter(grade) {
+            activeGradeFilter = grade;
+            document.querySelectorAll('.grade-btn').forEach(btn => {
+                if (btn.dataset.gradeBtn === grade) {
+                    btn.className = 'grade-btn px-3 py-2 rounded-lg bg-dvrm-700 text-white cursor-pointer transition';
+                } else {
+                    btn.className = 'grade-btn px-3 py-2 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer transition';
+                }
+            });
+            renderDirectoryTable();
+        }
+
+        function setRiskFilter(risk) {
+            activeRiskFilter = risk;
+            document.querySelectorAll('.risk-btn').forEach(btn => {
+                if (btn.dataset.riskBtn === risk) {
+                    btn.classList.add('ring-2', 'ring-dvrm-700', 'ring-offset-1');
+                } else {
+                    btn.classList.remove('ring-2', 'ring-dvrm-700', 'ring-offset-1');
+                }
+            });
+            renderDirectoryTable();
+        }
+
+        document.getElementById('sectionSearch').addEventListener('input', renderDirectoryTable);
+
+        /* ===================================================================
+           3. SECTION DETAIL MODAL LOGIC
+           =================================================================== */
+        function openSectionModal(id) {
+            const item = sectionsData.find(s => s.id === id);
+            if (!item) return;
+
+            document.getElementById('modalGradeTrack').textContent = `${item.grade} • ${item.track}`;
+            document.getElementById('modalSectionName').textContent = item.section;
+            document.getElementById('modalAdviser').textContent = item.adviser;
+            document.getElementById('modalRiskBadge').innerHTML = getRiskBadgeHTML(item.risk);
+            document.getElementById('modalEnr').textContent = item.enrT !== null ? item.enrT : '—';
+            document.getElementById('modalEnrMF').textContent = item.enrT !== null ? `${item.enrM} Male / ${item.enrF} Female` : 'Pending';
+            document.getElementById('modalLardo').textContent = item.lardoT !== null ? item.lardoT : '—';
+            document.getElementById('modalLardoMF').textContent = item.lardoT !== null ? `${item.lardoM} Male / ${item.lardoF} Female` : 'Pending';
+            document.getElementById('modalRate').textContent = item.rate;
+            document.getElementById('modalReason').textContent = item.reason;
+            document.getElementById('modalIntervention').textContent = item.intervention;
+
+            const modal = document.getElementById('sectionModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('sectionModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function closeModalOnBackdrop(e) {
+            if (e.target.id === 'sectionModal') closeModal();
+        }
+
+        /* ===================================================================
+           4. INTERACTIVE CHART.JS VISUALIZATIONS
+           =================================================================== */
+        let trackChart, genderChart, reasonsChart, chart4;
+
+        // Custom Chart.js plugin to draw the 5.22% SHS Overall Reference Line on Track Chart
+        const overallRefLinePlugin = {
+            id: 'overallRefLine',
+            afterDatasetsDraw(chart) {
+                if (chart.config.options.plugins.overallRefLine?.enabled) {
+                    const { ctx, chartArea: { top, bottom }, scales: { x } } = chart;
+                    const xPos = x.getPixelForValue(5.22);
+                    ctx.save();
+                    ctx.beginPath();
+                    ctx.setLineDash([6, 4]);
+                    ctx.strokeStyle = '#064e3b';
+                    ctx.lineWidth = 2;
+                    ctx.moveTo(xPos, top);
+                    ctx.lineTo(xPos, bottom);
+                    ctx.stroke();
+                    ctx.fillStyle = '#064e3b';
+                    ctx.font = 'bold 11px Inter, sans-serif';
+                    ctx.fillText('SHS Overall (5.22%)', xPos + 6, top + 14);
+                    ctx.restore();
+                }
+            }
+        };
+
+        function initCharts() {
+            // Chart 1: Track / Strand Horizontal Bar
+            const ctx1 = document.getElementById('trackChart').getContext('2d');
+            trackChart = new Chart(ctx1, {
+                type: 'bar',
+                data: {
+                    labels: ['Tech-Pro', 'TVL - HE', 'TVL - IA', 'STEM', 'Academic', 'HUMSS', 'ABM'],
+                    datasets: [{
+                        label: 'LARDO Rate (%)',
+                        data: [10.00, 9.88, 6.58, 1.98, 1.86, 0.72, 0.00],
+                        backgroundColor: ['#dc2626', '#ef4444', '#f59e0b', '#10b981', '#10b981', '#34d399', '#6ee7b7'],
+                        borderRadius: 6
+                    }]
+                },
+                options: {
+                    indexAxis: 'y',
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                        overallRefLine: { enabled: true }
+                    },
+                    scales: {
+                        x: { beginAtZero: true, max: 12, title: { display: true, text: 'LARDO Rate (%)' } }
+                    }
+                },
+                plugins: [overallRefLinePlugin]
+            });
+
+            // Chart 2: Male vs Female by Grade Level
+            const ctx2 = document.getElementById('genderChart').getContext('2d');
+            genderChart = new Chart(ctx2, {
+                type: 'bar',
+                data: {
+                    labels: ['Grade 11', 'Grade 12'],
+                    datasets: [
+                        { label: 'Male (Total: 31)', data: [17, 14], backgroundColor: '#2563eb', borderRadius: 6 },
+                        { label: 'Female (Total: 15)', data: [5, 10], backgroundColor: '#ec4899', borderRadius: 6 }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { position: 'top' } },
+                    scales: {
+                        y: { beginAtZero: true, title: { display: true, text: 'Number of LARDO Learners' } }
+                    }
+                }
+            });
+
+            // Chart 3: Primary Reasons Doughnut
+            const ctx3 = document.getElementById('reasonsChart').getContext('2d');
+            reasonsChart = new Chart(ctx3, {
+                type: 'doughnut',
+                data: {
+                    labels: [
+                        'Lack of Interest / Motivation (15)',
+                        'Health / Illness (12)',
+                        'Family Problems (6)',
+                        'Working Student (5)',
+                        'Not Specified (4)',
+                        'Multiple Factors (2)',
+                        'Tardiness / Habitual (2)'
+                    ],
+                    datasets: [{
+                        data: [15, 12, 6, 5, 4, 2, 2],
+                        backgroundColor: ['#dc2626', '#f59e0b', '#2563eb', '#059669', '#94a3b8', '#8b5cf6', '#ec4899'],
+                        borderWidth: 2,
+                        borderColor: '#ffffff'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    cutout: '58%',
+                    plugins: {
+                        legend: { position: 'right', labels: { boxWidth: 12, font: { size: 11 } } }
+                    }
+                }
+            });
+
+            // Chart 4: Interventions & 45-Section Risk Status
+            const ctx4 = document.getElementById('interventionsRiskChart').getContext('2d');
+            chart4 = new Chart(ctx4, {
+                type: 'bar',
+                data: {
+                    labels: ['PTC (8 sec)', 'Student-Teacher (2 sec)', 'Parent Call (2 sec)', 'Not Specified (2 sec)'],
+                    datasets: [{
+                        label: 'LARDO Learners',
+                        data: [31, 6, 5, 4],
+                        backgroundColor: ['#047857', '#10b981', '#3b82f6', '#94a3b8'],
+                        borderRadius: 6
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        y: { beginAtZero: true, title: { display: true, text: 'LARDO Learners' } }
+                    }
+                }
+            });
+        }
+
+        // Toggle Chart 1 between Rate (%) and Total Count
+        function updateTrackChart(mode) {
+            const btnRate = document.getElementById('btnTrackRate');
+            const btnCount = document.getElementById('btnTrackCount');
+
+            if (mode === 'rate') {
+                trackChart.data.datasets[0].label = 'LARDO Rate (%)';
+                trackChart.data.datasets[0].data = [10.00, 9.88, 6.58, 1.98, 1.86, 0.72, 0.00];
+                trackChart.options.scales.x.max = 12;
+                trackChart.options.scales.x.title.text = 'LARDO Rate (%)';
+                trackChart.options.plugins.overallRefLine.enabled = true;
+                btnRate.className = 'px-3 py-1.5 rounded-md bg-dvrm-700 text-white shadow-sm transition cursor-pointer';
+                btnCount.className = 'px-3 py-1.5 rounded-md text-slate-600 hover:text-slate-900 transition cursor-pointer';
+            } else {
+                trackChart.data.datasets[0].label = 'Total LARDO Learners';
+                trackChart.data.datasets[0].data = [19, 16, 5, 2, 3, 1, 0];
+                trackChart.options.scales.x.max = 22;
+                trackChart.options.scales.x.title.text = 'Total LARDO Learners';
+                trackChart.options.plugins.overallRefLine.enabled = false;
+                btnCount.className = 'px-3 py-1.5 rounded-md bg-dvrm-700 text-white shadow-sm transition cursor-pointer';
+                btnRate.className = 'px-3 py-1.5 rounded-md text-slate-600 hover:text-slate-900 transition cursor-pointer';
+            }
+            trackChart.update();
+        }
+
+        // Toggle Chart 2 between Count and Rate (%)
+        function updateGenderChart(mode) {
+            const btnCount = document.getElementById('btnGenderCount');
+            const btnRate = document.getElementById('btnGenderRate');
+
+            if (mode === 'count') {
+                genderChart.data.datasets[0].label = 'Male (Total: 31)';
+                genderChart.data.datasets[0].data = [17, 14];
+                genderChart.data.datasets[1].label = 'Female (Total: 15)';
+                genderChart.data.datasets[1].data = [5, 10];
+                genderChart.options.scales.y.title.text = 'Number of LARDO Learners';
+                btnCount.className = 'px-3 py-1.5 rounded-md bg-dvrm-700 text-white shadow-sm transition cursor-pointer';
+                btnRate.className = 'px-3 py-1.5 rounded-md text-slate-600 hover:text-slate-900 transition cursor-pointer';
+            } else {
+                genderChart.data.datasets[0].label = 'Male Rate (%)';
+                genderChart.data.datasets[0].data = [9.55, 5.38];
+                genderChart.data.datasets[1].label = 'Female Rate (%)';
+                genderChart.data.datasets[1].data = [2.89, 3.70];
+                genderChart.options.scales.y.title.text = 'LARDO Rate (%)';
+                btnRate.className = 'px-3 py-1.5 rounded-md bg-dvrm-700 text-white shadow-sm transition cursor-pointer';
+                btnCount.className = 'px-3 py-1.5 rounded-md text-slate-600 hover:text-slate-900 transition cursor-pointer';
+            }
+            genderChart.update();
+        }
+
+        // Toggle Chart 4 between Interventions and 45-Section Risk Distribution
+        function updateChart4(mode) {
+            const btnInt = document.getElementById('btnChart4Int');
+            const btnRisk = document.getElementById('btnChart4Risk');
+
+            if (mode === 'interventions') {
+                document.getElementById('chart4Title').textContent = 'Interventions Logged (by Learners)';
+                document.getElementById('chart4Sub').textContent = 'School-level actions across reported LARDO cases';
+                chart4.data.labels = ['PTC (8 sec)', 'Student-Teacher (2 sec)', 'Parent Call (2 sec)', 'Not Specified (2 sec)'];
+                chart4.data.datasets[0].label = 'LARDO Learners';
+                chart4.data.datasets[0].data = [31, 6, 5, 4];
+                chart4.data.datasets[0].backgroundColor = ['#047857', '#10b981', '#3b82f6', '#94a3b8'];
+                chart4.options.scales.y.title.text = 'LARDO Learners';
+                btnInt.className = 'px-3 py-1.5 rounded-md bg-dvrm-700 text-white shadow-sm transition cursor-pointer';
+                btnRisk.className = 'px-3 py-1.5 rounded-md text-slate-600 hover:text-slate-900 transition cursor-pointer';
+            } else {
+                document.getElementById('chart4Title').textContent = '45-Section Risk Status Distribution';
+                document.getElementById('chart4Sub').textContent = 'Classification of all 45 Senior High School sections';
+                chart4.data.labels = ['Pending', 'Moderate Risk', 'Low / Zero Risk', 'High Risk'];
+                chart4.data.datasets[0].label = 'Number of Sections';
+                chart4.data.datasets[0].data = [26, 9, 7, 3];
+                chart4.data.datasets[0].backgroundColor = ['#64748b', '#f59e0b', '#10b981', '#dc2626'];
+                chart4.options.scales.y.title.text = 'Number of Sections';
+                btnRisk.className = 'px-3 py-1.5 rounded-md bg-dvrm-700 text-white shadow-sm transition cursor-pointer';
+                btnInt.className = 'px-3 py-1.5 rounded-md text-slate-600 hover:text-slate-900 transition cursor-pointer';
+            }
+            chart4.update();
+        }
+
+        /* ===================================================================
+           5. INTERACTIVE SDO ACTION CHECKLIST PROGRESS BAR
+           =================================================================== */
+        function updateChecklist() {
+            const checkboxes = document.querySelectorAll('.sdo-check');
+            const checked = document.querySelectorAll('.sdo-check:checked').length;
+            const percent = Math.round((checked / checkboxes.length) * 100);
+            document.getElementById('checklistPercent').textContent = `${percent}% Complete`;
+            document.getElementById('checklistBar').style.width = `${percent}%`;
+        }
+
+        /* ===================================================================
+           6. ANIMATED KPI COUNTERS, SCROLL REVEAL & HERO PARTICLES
+           =================================================================== */
+        function animateCounters() {
+            document.querySelectorAll('.counter').forEach(el => {
+                const target = parseInt(el.dataset.target, 10);
+                let current = 0;
+                const step = Math.max(1, Math.ceil(target / 35));
+                const timer = setInterval(() => {
+                    current += step;
+                    if (current >= target) {
+                        el.textContent = target.toLocaleString();
+                        clearInterval(timer);
+                    } else {
+                        el.textContent = current.toLocaleString();
+                    }
+                }, 25);
+            });
+        }
+
+        function initScrollReveal() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.08 });
+
+            document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+        }
+
+        function initHeroParticles() {
+            const canvas = document.getElementById('heroParticles');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            let particles = [];
+
+            function resize() {
+                canvas.width = canvas.offsetWidth;
+                canvas.height = canvas.offsetHeight;
+            }
+            window.addEventListener('resize', resize);
+            resize();
+
+            for (let i = 0; i < 35; i++) {
+                particles.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    r: Math.random() * 2.2 + 0.8,
+                    dx: (Math.random() - 0.5) * 0.4,
+                    dy: (Math.random() - 0.5) * 0.4
+                });
+            }
+
+            function draw() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                ctx.fillStyle = 'rgba(251, 191, 36, 0.55)';
+                particles.forEach(p => {
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                    ctx.fill();
+                    p.x += p.dx;
+                    p.y += p.dy;
+                    if (p.x < 0 || p.x > canvas.width) p.dx *= -1;
+                    if (p.y < 0 || p.y > canvas.height) p.dy *= -1;
+                });
+                requestAnimationFrame(draw);
+            }
+            draw();
+        }
+
+        // Mobile Menu Toggle
+        document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+            document.getElementById('mobileMenu').classList.toggle('hidden');
+        });
+
+        // Initialize Everything on Window Load
+        window.onload = function () {
+            renderDirectoryTable();
+            initCharts();
+            animateCounters();
+            initScrollReveal();
+            initHeroParticles();
+        };
+    </script>
+</body>
+</html>
